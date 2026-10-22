@@ -1,0 +1,30 @@
+erDiagram
+FORNECEDORES ||--o{ EQUIPAMENTOS:"fornece"
+EQUIPAMENTOS ||--o{MANUTENCOES:"recebe"
+
+FORNECEDORES{
+    integer id_fornecedor PK 
+    varchar nome "NOT NULL"
+    varchar (14) CNPJ UK "NOT NULL"
+    varchar telefone 
+    varchar email 
+}
+
+EQUIPAMENTOS {
+    integer id_equipamento PK 
+    varchar nome "NOT NULL"
+    varchar modelo 
+    varchar numero_serie
+    date data_aquisicao
+    integer id_fornecedor FK
+}
+
+MANUTENCOES{
+    Integer id_manutencao PK
+    date data_manutencao "NOT NULL"
+    varchar tipo_manutencao
+    varchar descricao
+    decimal custo
+    varchar status
+    integer id_equipamento FK
+}
