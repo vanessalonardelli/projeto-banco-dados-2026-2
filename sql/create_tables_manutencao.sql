@@ -1,15 +1,3 @@
-BEGIN
-    FOR t IN (SELECT table_name FROM user_tables
-              WHERE table_name IN ('MANUTENCOES', 'EQUIPAMENTOS', 'FORNECEDORES')) LOOP
-        EXECUTE IMMEDIATE 'DROP TABLE ' || t.table_name || ' CASCADE CONSTRAINTS';
-    END LOOP;
-    FOR s IN (SELECT sequence_name FROM user_sequences
-              WHERE sequence_name IN ('SEQ_MANUTENCOES', 'SEQ_EQUIPAMENTOS', 'SEQ_FORNECEDORES')) LOOP
-        EXECUTE IMMEDIATE 'DROP SEQUENCE ' || s.sequence_name;
-    END LOOP;
-END;
-/
-
 CREATE SEQUENCE seq_fornecedores START WITH 1 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE seq_equipamentos START WITH 1 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE seq_manutencoes  START WITH 1 INCREMENT BY 1 NOCACHE;
