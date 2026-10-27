@@ -20,6 +20,7 @@ CREATE TABLE equipamentos (
     numero_serie    VARCHAR2(50)   NOT NULL,
     data_aquisicao  DATE           NOT NULL,
     CONSTRAINT pk_equipamentos PRIMARY KEY (id_equipamento),
+    CONSTRAINT uk_equipamentos_numero_serie UNIQUE (numero_serie),
     CONSTRAINT fk_equipamentos_fornecedor FOREIGN KEY (id_fornecedor)
         REFERENCES fornecedores (id_fornecedor)
 );
