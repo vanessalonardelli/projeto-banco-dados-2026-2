@@ -7,21 +7,16 @@ MENU_PRINCIPAL = """Menu Principal
 """
 
 MENU_RELATORIOS = """Relatórios
-1 - Relatório de Pedidos por Fornecedores
-2 - Relatório de Pedidos
-3 - Relatório de Produtos
-4 - Relatório de Clientes
-5 - Relatório de Fornecedores
-6 - Relatório de Itens de Pedidos
-0 - Sair
+1 - Custo Total de Manutenções por Equipamento
+2 - Manutenções com Equipamento e Fornecedor
+0 - Voltar
 """
 
 MENU_ENTIDADES = """Entidades
-1 - PRODUTOS
-2 - CLIENTES
-3 - FORNECEDORES
-4 - PEDIDOS
-5 - ITENS DE PEDIDOS
+1 - FORNECEDORES
+2 - EQUIPAMENTOS
+3 - MANUTENÇÕES
+0 - Voltar
 """
 
 # Consulta de contagem de registros por tabela
