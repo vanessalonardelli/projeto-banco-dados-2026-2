@@ -10,7 +10,7 @@
 #                  (3) https://cx-oracle.readthedocs.io/en/latest/index.html
 ###########################################################################
 import json
-import cx_Oracle
+import oracledb as cx_Oracle
 from pandas import DataFrame
 
 class OracleQueries:
@@ -23,7 +23,7 @@ class OracleQueries:
         self.sid = 'XE'
 
         with open("conexion/passphrase/authentication.oracle", "r") as f:
-            self.user, self.passwd = f.read().split(',')            
+                self.user, self.passwd = f.read().strip().split(',')            
 
     def __del__(self):
         if self.cur:
@@ -64,7 +64,7 @@ class OracleQueries:
 
         self.conn = cx_Oracle.connect(user=self.user,
                                       password=self.passwd,
-                                      dsn=self.connectionString()
+                                      dsn=self.connectionString(in_container=True)
                                      )
         self.cur = self.conn.cursor()
         return self.cur
