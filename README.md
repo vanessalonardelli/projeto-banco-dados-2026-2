@@ -1,76 +1,89 @@
 # projeto-banco-dados-2026-2
-Projeto acadêmico de integração entre linguagem de programação e banco de dados para a disciplina de Banco de Dados.
+
+Projeto acadêmico de integração entre linguagem de programação e banco de dados para a disciplina de Banco de Dados. O sistema gerencia fornecedores, equipamentos e manutenções, com operações de cadastro, consulta, atualização, exclusão e relatórios.
 
 ## Execução no Linux
 
-Requisitos: Python 3.12 e Oracle Database 21c XE, serviço XEPDB1, com o schema
-preparado pelo SQL da pasta `sql/`. Não execute o script de criação sobre um
-schema já existente. Os três modelos e relacionamentos seguem o SQL da Vanessa.
+Requisitos: VM da disciplina com Python 3.12, suporte a ambientes virtuais e Oracle Database 21c XE em execução, com o serviço XEPDB1 acessível.
 
-Na raiz do repositório:
+### 1. Preparar o ambiente Python
+
+Abra um terminal na raiz da pasta do projeto e execute, na ordem:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
+```
+
+### 2. Preparar o banco de dados
+
+Na primeira instalação, conecte-se pelo SQL Developer ao schema Oracle que será usado pela aplicação. Abra [sql/create_tables_manutencao.sql](sql/create_tables_manutencao.sql) e execute o arquivo como script (F5). Ele cria as três tabelas, os relacionamentos e as sequências, insere registros de exemplo e confirma a transação.
+
+Execute esse script somente em um schema vazio, com permissão para criar tabelas e sequências. Se as tabelas já estiverem preparadas, siga para a configuração da conexão, preservando os dados existentes.
+
+### 3. Configurar a conexão
+
+Na raiz do projeto, crie a configuração local a partir do modelo:
+
+```bash
 cp -n .env.example .env
 chmod 600 .env
 ```
 
-Edite `.env` localmente com `ORACLE_USER`, `ORACLE_PASSWORD` e `ORACLE_DSN`.
-O DSN tem o formato `127.0.0.1:1521/XEPDB1`; ajuste a porta ao seu Oracle.
-Não publique o `.env` nem o arquivo local de autenticação. Variáveis de ambiente
-com esses nomes têm prioridade sobre o `.env`. Credenciais não são exibidas pelo programa.
+Edite o arquivo `.env` com o usuário e a senha do schema preparado no passo anterior e o endereço do serviço Oracle:
 
-Com o ambiente virtual ativado:
-
-```bash
-cd src && python3 principal.py
+```dotenv
+ORACLE_USER=seu_usuario
+ORACLE_PASSWORD=sua_senha_local
+ORACLE_DSN=127.0.0.1:1521/XEPDB1
 ```
 
-Na VM LabDatabase-FAESA o projeto existente foi localizado em
-`/home/labdatabase/Documents/Workspace/projeto-banco-dados-2026-2`.
-Seu `.env` local já foi preparado para o schema exclusivo de testes/demonstração.
-O contêiner é `faesa-c2-lucas-oracle-test-20261025`. Se estiver parado, inicie-o
-com `docker start faesa-c2-lucas-oracle-test-20261025` e aguarde ficar `healthy`.
-Não é necessário recriar tabelas nem sequências para usar o sistema.
+Os valores acima são exemplos. Ajuste o host, a porta e o serviço ao Oracle disponível na VM. Variáveis de ambiente com esses nomes têm prioridade sobre o `.env`. Mantenha as credenciais apenas na configuração local; `.env` e `.venv/` são ignorados pelo Git.
+
+### 4. Iniciar a aplicação
+
+Com o banco disponível, execute a partir da raiz do projeto:
+
+```bash
+source .venv/bin/activate
+cd src
+python3 principal.py
+```
+
+Nas próximas execuções, basta repetir este passo; a instalação das dependências e a criação das tabelas não precisam ser refeitas.
 
 ## Utilização
 
-A tela inicial mostra integrantes e contagem das três tabelas. O menu permite
-relatórios, inserção, atualização, remoção e saída. Há submenus para fornecedores,
-equipamentos e manutenções, com pergunta de repetição das operações e retorno
-ao menu principal. Cadastre fornecedor antes de equipamento e equipamento antes
-de manutenção. IDs são gerados por sequências Oracle.
+A tela inicial apresenta os integrantes e a quantidade de registros em cada tabela. O menu principal oferece relatórios, inserção, atualização, remoção e saída. Os submenus permitem escolher fornecedores, equipamentos ou manutenções, repetir operações e retornar ao menu principal.
 
-Os relatórios são Custo Total de Manutenções por Equipamento (GROUP BY, Carlos)
-e Manutenções com Equipamento e Fornecedor (JOIN, Lucas). As duas consultas
-ficam na pasta `sql/` da raiz. A remoção de registros relacionados pede confirmação
-adicional; para preservar os filhos, responda N.
+Cadastre primeiro o fornecedor, depois o equipamento e, por fim, a manutenção. Os IDs são gerados por sequências Oracle. Para atualizar ou remover, selecione o registro listado e siga as solicitações do menu. A exclusão solicita confirmação; quando houver registros relacionados, há uma confirmação adicional. Para preservar os registros dependentes, responda `N`.
 
-## Testes e demonstração
+Os relatórios disponíveis são:
 
-Na raiz, com o ambiente virtual ativado:
+- **Custo Total de Manutenções por Equipamento:** utiliza agrupamento (`GROUP BY`) para mostrar a quantidade de manutenções e o custo total por equipamento.
+- **Manutenções com Equipamento e Fornecedor:** utiliza junção (`JOIN`) para apresentar os dados relacionados das três tabelas.
+
+As consultas dos relatórios estão na pasta `sql/` da raiz.
+
+## Testes
+
+Para executar os testes unitários, abra um terminal na raiz do projeto:
 
 ```bash
+source .venv/bin/activate
 python3 -m unittest discover -s tests -t . -v
 ```
 
-Os testes Oracle exigem um schema local exclusivo `LUCAS_C2_TEST` e autorização
-explícita pela variável abaixo. A configuração privada fica em `.env.oracle-test`:
+Os testes de integração com Oracle utilizam configuração separada e não são necessários para iniciar a aplicação. Os detalhes estão na [documentação técnica](docs/MANUTENCOES_LUCAS.md).
 
-```bash
-FAESA_ORACLE_TESTS=1 python3 -m unittest discover -s tests -t . -v
-```
+## Documentação
 
-Na validação de 28/10/2026 passaram 52 testes unitários, 12 testes Oracle de
-manutenções e 3 testes completos com 22 execuções reais do programa. Os testes
-limpam somente os registros próprios e não reinicializam tabelas ou sequências.
+- [Diagrama relacional](docs/diagrama_relacional_manutencao.png)
+- [Script de criação do banco](sql/create_tables_manutencao.sql)
+- [Registro de uso de IA](PROMPTS.md)
+- [Roteiro de demonstração](docs/ROTEIRO_VIDEO.md)
 
-O guia de integração está em [docs/MANUTENCOES_LUCAS.md](docs/MANUTENCOES_LUCAS.md).
-O roteiro de demonstração está em [docs/ROTEIRO_VIDEO.md](docs/ROTEIRO_VIDEO.md).
-O uso de IA está registrado em [PROMPTS.md](PROMPTS.md).
-O diagrama está em [docs/diagrama_relacional_manutencao.png](docs/diagrama_relacional_manutencao.png).
+## Vídeo demonstrativo
 
-Vídeo: gravação e publicação no YouTube pendentes; inserir o link real após publicar.
-A proprietária deve confirmar o acesso do professor `howardroatti` ao repositório privado.
+Link do YouTube: a adicionar após a publicação.
