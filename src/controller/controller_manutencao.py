@@ -1,4 +1,4 @@
-"""CRUD com SQL explícito; recebe uma conexão Oracle já aberta pelo chamador."""
+"""CRUD com SQL textual, utilizando a conexão compartilhada por OracleQueries."""
 
 from datetime import datetime
 
@@ -68,7 +68,7 @@ class Controller_Manutencao:
         return bool(self._consultar(sql))
 
     def carregar_equipamento(self, id_equipamento):
-        """Ponto de integração com o módulo de equipamentos, sem substituí-lo."""
+        """Busca o equipamento e seu fornecedor pela controladora compartilhada."""
         Manutencao.validar_id(id_equipamento, "ID do equipamento")
         if self._buscar_equipamento is None:
             from controller.controller_equipamento import Controller_Equipamento
