@@ -106,7 +106,7 @@ class Controller_Fornecedor:
         confirmacao = input("Tem certeza que deseja excluir este fornecedor? (S/N): ").strip().upper()
         if confirmacao != "S":
             print("Exclusão cancelada.")
-            return
+            return False
 
         # Verifica se o fornecedor é FK na tabela de equipamentos
         df = oracle.sqlToDataFrame(f"select count(1) as total from equipamentos where id_fornecedor = {id_fornecedor}")
@@ -117,7 +117,7 @@ class Controller_Fornecedor:
             resposta = input("Deseja excluir também esses equipamentos e as manutenções deles? (S/N): ").strip().upper()
             if resposta != "S":
                 print("O fornecedor não pode ser excluído enquanto tiver equipamentos cadastrados.")
-                return
+                return False
             # Remove primeiro os registros filhos: manutenções e depois equipamentos
             oracle.write(f"delete from manutencoes where id_equipamento in "
                          f"(select id_equipamento from equipamentos where id_fornecedor = {id_fornecedor})")
@@ -127,6 +127,7 @@ class Controller_Fornecedor:
         oracle.write(f"delete from fornecedores where id_fornecedor = {id_fornecedor}")
         print("Fornecedor removido com sucesso!")
         print(fornecedor.to_string())
+        return True
 
     def listar_fornecedores(self, oracle:OracleQueries) -> bool:
         # Exibe ID, nome e CNPJ de todos os fornecedores

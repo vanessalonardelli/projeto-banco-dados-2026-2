@@ -10,24 +10,54 @@
 #                  (3) https://cx-oracle.readthedocs.io/en/latest/index.html
 ###########################################################################
 import json
+import os
+from pathlib import Path
 import oracledb as cx_Oracle
 from pandas import DataFrame
 
 class OracleQueries:
 
-    def __init__(self, can_write:bool=False):
+    def __init__(self, can_write: bool = False):
         self.can_write = can_write
+        self.conn = None
+        self.cur = None
         self.host = "localhost"
         self.port = 1521
-        self.service_name = 'XEPDB1'
-        self.sid = 'XE'
+        self.service_name = "XEPDB1"
+        self.sid = "XE"
+        config = {}
+        arquivo = Path(__file__).resolve().parents[2] / ".env"
+        if arquivo.is_file():
+            for linha in arquivo.read_text().splitlines():
+                if linha.strip() and not linha.lstrip().startswith("#") and "=" in linha:
+                    chave, valor = linha.split("=", 1)
+                    config[chave.strip()] = valor.strip().strip("\"'")
+        self.user = os.environ.get("ORACLE_USER", config.get("ORACLE_USER"))
+        self.passwd = os.environ.get("ORACLE_PASSWORD", config.get("ORACLE_PASSWORD"))
+        self.dsn = os.environ.get("ORACLE_DSN", config.get("ORACLE_DSN"))
+        # Compatibilidade com a configuração local antiga, agora ignorada pelo Git.
+        antigo = Path(__file__).resolve().parent / "passphrase/authentication.oracle"
+        if not self.user and not self.passwd and antigo.is_file():
+            self.user, self.passwd = antigo.read_text().strip().split(",", 1)
+        if not self.user or not self.passwd:
+            raise RuntimeError("Configure ORACLE_USER e ORACLE_PASSWORD no ambiente ou no .env local.")
 
-        with open("conexion/passphrase/authentication.oracle", "r") as f:
-                self.user, self.passwd = f.read().strip().split(',')            
+    def __enter__(self):
+        self.connect()
+        return self
+
+    def __exit__(self, tipo, erro, traceback):
+        try:
+            self.close()
+        except cx_Oracle.Error:
+            if erro is None:
+                raise
 
     def __del__(self):
-        if self.cur:
+        try:
             self.close()
+        except cx_Oracle.Error:
+            pass
 
     def connectionString(self, in_container:bool=False):
         '''
@@ -39,6 +69,8 @@ class OracleQueries:
         - sid: id do serviço
         return: string de conexão
         '''
+        if self.dsn:
+            return self.dsn
         if not in_container:
             string_connection = cx_Oracle.makedsn(host=self.host,
                                                 port=self.port,
@@ -110,12 +142,25 @@ class OracleQueries:
         if not self.can_write:
             raise Exception('Can\'t write using this connection')
 
-        self.cur.execute(query)
-        self.conn.commit()
+        try:
+            self.cur.execute(query)
+            self.conn.commit()
+        except cx_Oracle.Error:
+            try:
+                self.conn.rollback()
+            except cx_Oracle.Error:
+                pass  # Preserva o erro original se a conexão também falhou ao reverter.
+            raise
 
     def close(self):
-        if self.cur:
-            self.cur.close()
+        cur, self.cur = self.cur, None
+        conn, self.conn = self.conn, None
+        try:
+            if cur is not None:
+                cur.close()
+        finally:
+            if conn is not None:
+                conn.close()
 
     def executeDDL(self, query:str):
         '''
