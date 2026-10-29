@@ -623,3 +623,28 @@ Responsável: Lucas Aguiar
 - Ambiente isolado Oracle XE: <https://github.com/gvenzl/oci-oracle-xe>.
 
 O código é assistido por IA. Lucas deve estudar e compreender o código e os testes para a apresentação. Este registro não atribui revisão humana nem contribuições de código aos outros integrantes.
+
+
+### Prompt Lucas 009 — Revisão das instruções de execução
+
+Data: 29/10/2026
+
+Fonte: ChatGPT Work (OpenAI)
+
+Contexto: revisão do README integrado à main, com instruções gerais de execução no Linux e retirada de detalhes particulares do ambiente de desenvolvimento.
+
+Pedido (texto integral das instruções de execução desta revisão):
+
+```text
+pode começar e seje rapido e discreto, sem deixar mensagens como "eu(eu nesse caso é vc chat) alterei, fis tal coisa, vanessa cuida disso"
+```
+
+```text
+assume ai, ja deixei dentro do repositorio do trabalho
+```
+
+Resposta recebida (resumo): instruções organizadas para preparação do ambiente Python, criação inicial do banco com o script existente, configuração local da conexão e execução do programa.
+
+O que foi feito com a resposta: revisão do README após conferência dos arquivos do repositório e do edital. Retirados caminhos pessoais, identificadores do ambiente de testes e recados internos. Preservados os links da documentação e o espaço para o vídeo. Formatação conferida na prévia do GitHub; sem execução de testes ou acesso à VM nesta revisão.
+
+Responsável: Lucas Aguiar
