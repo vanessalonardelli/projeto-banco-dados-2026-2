@@ -1,4 +1,3 @@
-```python
 from conexion.oracle_queries import OracleQueries
 
 
@@ -76,4 +75,3 @@ class Relatorio:
         )
 
         input("Pressione Enter para sair do Relatório de Custo por Equipamento")
-```
