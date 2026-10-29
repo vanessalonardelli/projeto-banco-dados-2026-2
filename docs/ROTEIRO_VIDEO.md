@@ -2,12 +2,12 @@
 
 Objetivo: mostrar o Sistema de Manutenção de Equipamentos e todos os menus em
 funcionamento, conforme o edital. Não é necessário explicar código-fonte.
-Use o schema isolado da VM. Não mostre arquivos .env, credenciais, chaves ou tokens.
+Utilize registros fictícios em um ambiente preparado para a demonstração. Mantenha as credenciais fora da gravação.
 
 ## Preparação
 
-1. Confira que o contêiner Oracle de testes está healthy.
-2. Na pasta do projeto, ative `.venv` e execute `cd src && python3 principal.py`.
+1. Confira que o Oracle está em execução e a conexão local está configurada conforme o README.
+2. Abra um terminal na raiz do projeto, ative `.venv` e execute `cd src && python3 principal.py`.
 3. Amplie o terminal e deixe a fonte legível. A aplicação permanece no console.
 4. Anote os IDs que o programa gerar; não suponha que começam em 1.
 5. Os exemplos abaixo são dados fictícios; use CNPJ e número de série ainda livres.
@@ -24,7 +24,7 @@ Use o schema isolado da VM. Não mostre arquivos .env, credenciais, chaves ou to
 | 6 | Responder S e inserir outra manutenção de 150,00 para o mesmo equipamento | Demonstrar repetição; responder N para voltar ao principal |
 | 7 | Abrir Relatórios → Custo Total por Equipamento | Mostrar duas manutenções e total 430,50; Enter retorna ao submenu |
 | 8 | Abrir Manutenções com Equipamento e Fornecedor | Mostrar o relacionamento correto entre as três tabelas; 0 volta ao principal |
-| 9 | Atualizar fornecedor, equipamento e manutenção, repetindo com S | Selecionar pelos IDs listados; manter campos vazios quando permitido; mudar manutenção para Concluida e custo 300,00; mostrar registros atualizados |
+| 9 | Atualizar fornecedor, equipamento e manutenção, repetindo com S | Selecionar pelos IDs listados; manter campos vazios quando permitido; mudar a primeira manutenção para Concluida e custo 300,00; mostrar registros atualizados |
 | 10 | Abrir os dois relatórios novamente | O total esperado do equipamento passa a 450,00; JOIN reflete os novos dados |
 | 11 | Pedir remoção de uma manutenção e responder N | Exclusão cancelada e retorno ao principal; registro preservado |
 | 12 | Pedir remoção do equipamento com manutenções | Confirmar a seleção, mas responder N à exclusão dos filhos; mostrar bloqueio da remoção |
@@ -39,12 +39,10 @@ mostrar cadastros, alterações, exclusões e os relatórios de custo e de manut
 Se quiser mostrar exclusão conjunta, use registros fictícios adicionais e confirme
 explicitamente os filhos. Não faça isso sobre registros de outras pessoas.
 
-## Após gravar
+## Publicação e entrega
 
-- Confira se todos os menus aparecem funcionando, o áudio está legível e nenhum
-  segredo apareceu na gravação.
-- Publique o vídeo no YouTube com acesso permitido ao professor e obtenha o link real.
-- Inclua esse link no README; não invente URL nem declare publicação antes de fazê-la.
-- A proprietária deve confirmar o colaborador `howardroatti` no repositório privado.
-- Entrega no AVA até 30/10/2026: link do GitHub, conforme o edital. Não publicar
-  o repositório ou reescrever seu histórico sem a autorização correspondente.
+- Conferir a demonstração de todos os menus, a legibilidade da tela e a clareza do áudio.
+- Publicar o vídeo no YouTube com acesso permitido ao professor.
+- Incluir o link do vídeo no README.
+- Confirmar que o professor `howardroatti` tem acesso ao repositório privado.
+- Enviar o link do GitHub no AVA até 30/10/2026, conforme o edital.
