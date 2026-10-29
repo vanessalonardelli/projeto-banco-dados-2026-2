@@ -1,147 +1,125 @@
+from oracledb import Error as OracleError
+
 from utils import config
 from utils.splash_screen import SplashScreen
 from reports.relatorios import Relatorio
-from controller.controller_produto import Controller_Produto
-from controller.controller_cliente import Controller_Cliente
 from controller.controller_fornecedor import Controller_Fornecedor
-from controller.controller_pedido import Controller_Pedido
-from controller.controller_item_pedido import Controller_Item_Pedido
+from controller.controller_equipamento import Controller_Equipamento
+from controller.controller_manutencao import Controller_Manutencao
+
 
 tela_inicial = SplashScreen()
 relatorio = Relatorio()
-ctrl_produto = Controller_Produto()
-ctrl_cliente = Controller_Cliente()
 ctrl_fornecedor = Controller_Fornecedor()
-ctrl_pedido = Controller_Pedido()
-ctrl_item_pedido = Controller_Item_Pedido()
+ctrl_equipamento = Controller_Equipamento()
+ctrl_manutencao = Controller_Manutencao()
 
-def reports(opcao_relatorio:int=0):
 
+def reports(opcao_relatorio=0):
     if opcao_relatorio == 1:
-        relatorio.get_relatorio_pedidos_por_fornecedor()            
-    elif opcao_relatorio == 2:
-        relatorio.get_relatorio_pedidos()
-    elif opcao_relatorio == 3:
-        relatorio.get_relatorio_produtos()
-    elif opcao_relatorio == 4:
-        relatorio.get_relatorio_clientes()
-    elif opcao_relatorio == 5:
-        relatorio.get_relatorio_fornecedores()
-    elif opcao_relatorio == 6:
-        relatorio.get_relatorio_itens_pedidos()
+        return relatorio.get_relatorio_custo_por_equipamento()
+    if opcao_relatorio == 2:
+        return relatorio.get_relatorio_manutencoes()
 
-def inserir(opcao_inserir:int=0):
 
-    if opcao_inserir == 1:                               
-        novo_produto = ctrl_produto.inserir_produto()
-    elif opcao_inserir == 2:
-        novo_cliente = ctrl_cliente.inserir_cliente()
-    elif opcao_inserir == 3:
-        novo_fornecedor = ctrl_fornecedor.inserir_fornecedor()
-    elif opcao_inserir == 4:
-        novo_pedido = ctrl_pedido.inserir_pedido()
-    elif opcao_inserir == 5:
-        novo_item_pedido = ctrl_item_pedido.inserir_item_pedido()
+def inserir(opcao_inserir=0):
+    if opcao_inserir == 1:
+        return ctrl_fornecedor.inserir_fornecedor()
+    if opcao_inserir == 2:
+        return ctrl_equipamento.inserir_equipamento()
+    if opcao_inserir == 3:
+        return ctrl_manutencao.inserir_manutencao()
 
-def atualizar(opcao_atualizar:int=0):
 
+def atualizar(opcao_atualizar=0):
     if opcao_atualizar == 1:
-        relatorio.get_relatorio_produtos()
-        produto_atualizado = ctrl_produto.atualizar_produto()
-    elif opcao_atualizar == 2:
-        relatorio.get_relatorio_clientes()
-        cliente_atualizado = ctrl_cliente.atualizar_cliente()
-    elif opcao_atualizar == 3:
-        relatorio.get_relatorio_fornecedores()
-        fornecedor_atualizado = ctrl_fornecedor.atualizar_fornecedor()
-    elif opcao_atualizar == 4:
-        relatorio.get_relatorio_pedidos()
-        pedido_atualizado = ctrl_pedido.atualizar_pedido()
-    elif opcao_atualizar == 5:
-        relatorio.get_relatorio_itens_pedidos()
-        item_pedido_atualizado = ctrl_item_pedido.atualizar_item_pedido()
+        return ctrl_fornecedor.atualizar_fornecedor()
+    if opcao_atualizar == 2:
+        return ctrl_equipamento.atualizar_equipamento()
+    if opcao_atualizar == 3:
+        return ctrl_manutencao.atualizar_manutencao()
 
-def excluir(opcao_excluir:int=0):
 
+def excluir(opcao_excluir=0):
     if opcao_excluir == 1:
-        relatorio.get_relatorio_produtos()
-        ctrl_produto.excluir_produto()
-    elif opcao_excluir == 2:                
-        relatorio.get_relatorio_clientes()
-        ctrl_cliente.excluir_cliente()
-    elif opcao_excluir == 3:                
-        relatorio.get_relatorio_fornecedores()
-        ctrl_fornecedor.excluir_fornecedor()
-    elif opcao_excluir == 4:                
-        relatorio.get_relatorio_pedidos()
-        ctrl_pedido.excluir_pedido()
-    elif opcao_excluir == 5:
-        relatorio.get_relatorio_itens_pedidos()
-        ctrl_item_pedido.excluir_item_pedido()
+        return ctrl_fornecedor.excluir_fornecedor()
+    if opcao_excluir == 2:
+        return ctrl_equipamento.excluir_equipamento()
+    if opcao_excluir == 3:
+        return ctrl_manutencao.excluir_manutencao()
+
+
+def ler_opcao(mensagem, permitidas):
+    while True:
+        entrada = input(mensagem).strip()
+        if entrada in {str(opcao) for opcao in permitidas}:
+            return int(entrada)
+        print("Opção inválida. Escolha uma das opções do menu.")
+
+
+def deseja_repetir(acao):
+    while True:
+        resposta = input(f"Deseja {acao} mais algum registro? (S/N): ").strip().lower()
+        if resposta in ("s", "sim"):
+            return True
+        if resposta in ("n", "nao", "não"):
+            return False
+        print("Resposta inválida. Informe S ou N.")
+
+
+def executar_com_tratamento(operacao, opcao):
+    try:
+        return operacao(opcao)
+    except (ValueError, RuntimeError) as erro:
+        print(str(erro))
+    except OracleError:
+        print("Não foi possível concluir a operação no Oracle. Verifique a conexão e os dados informados.")
+
+
+def mostrar_splash():
+    try:
+        print(tela_inicial.get_updated_screen())
+    except (OracleError, RuntimeError):
+        print("Não foi possível consultar as contagens. Confira a configuração e a conexão Oracle.")
+
+
+def submenu_operacoes(opcao):
+    operacao, acao = {2: (inserir, "inserir"), 3: (atualizar, "atualizar"), 4: (excluir, "remover")}[opcao]
+    while True:
+        print(config.MENU_ENTIDADES)
+        entidade = ler_opcao("Escolha uma entidade [0-3]: ", range(4))
+        if entidade == 0:
+            return
+        resultado = executar_com_tratamento(operacao, entidade)
+        # Cancelar a confirmação de remoção devolve ao menu principal (edital 6.c.5).
+        if opcao == 4 and resultado is False:
+            return
+        if not deseja_repetir(acao):
+            return
+
 
 def run():
-    print(tela_inicial.get_updated_screen())
-    config.clear_console()
+    try:
+        mostrar_splash()
+        while True:
+            print(config.MENU_PRINCIPAL)
+            opcao = ler_opcao("Escolha uma opção [1-5]: ", range(1, 6))
+            if opcao == 1:
+                while True:
+                    print(config.MENU_RELATORIOS)
+                    escolha = ler_opcao("Escolha um relatório [0-2]: ", range(3))
+                    if escolha == 0:
+                        break
+                    executar_com_tratamento(reports, escolha)
+            elif opcao in (2, 3, 4):
+                submenu_operacoes(opcao)
+            elif opcao == 5:
+                mostrar_splash()
+                print("Obrigado por utilizar o nosso sistema.")
+                return
+    except (EOFError, KeyboardInterrupt):
+        print("\nAplicação encerrada.")
 
-    while True:
-        print(config.MENU_PRINCIPAL)
-        opcao = int(input("Escolha uma opção [1-5]: "))
-        config.clear_console(1)
-        
-        if opcao == 1: # Relatórios
-            
-            print(config.MENU_RELATORIOS)
-            opcao_relatorio = int(input("Escolha uma opção [0-6]: "))
-            config.clear_console(1)
-
-            reports(opcao_relatorio)
-
-            config.clear_console(1)
-
-        elif opcao == 2: # Inserir Novos Registros
-            
-            print(config.MENU_ENTIDADES)
-            opcao_inserir = int(input("Escolha uma opção [1-5]: "))
-            config.clear_console(1)
-
-            inserir(opcao_inserir=opcao_inserir)
-
-            config.clear_console()
-            print(tela_inicial.get_updated_screen())
-            config.clear_console()
-
-        elif opcao == 3: # Atualizar Registros
-
-            print(config.MENU_ENTIDADES)
-            opcao_atualizar = int(input("Escolha uma opção [1-5]: "))
-            config.clear_console(1)
-
-            atualizar(opcao_atualizar=opcao_atualizar)
-
-            config.clear_console()
-
-        elif opcao == 4:
-
-            print(config.MENU_ENTIDADES)
-            opcao_excluir = int(input("Escolha uma opção [1-5]: "))
-            config.clear_console(1)
-
-            excluir(opcao_excluir=opcao_excluir)
-
-            config.clear_console()
-            print(tela_inicial.get_updated_screen())
-            config.clear_console()
-
-        elif opcao == 5:
-
-            print(tela_inicial.get_updated_screen())
-            config.clear_console()
-            print("Obrigado por utilizar o nosso sistema.")
-            exit(0)
-
-        else:
-            print("Opção incorreta.")
-            exit(1)
 
 if __name__ == "__main__":
     run()

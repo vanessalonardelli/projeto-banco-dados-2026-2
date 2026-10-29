@@ -254,7 +254,7 @@ class Controller_Equipamento:
 
         if confirmacao != "S":
             print("Exclusão cancelada.")
-            return
+            return False
 
         # Verifica se existem manutenções relacionadas
         df = oracle.sqlToDataFrame(
@@ -280,7 +280,7 @@ class Controller_Equipamento:
                     "O equipamento não pode ser excluído "
                     "enquanto possuir manutenções."
                 )
-                return
+                return False
 
             # Remove primeiro as manutenções, que são os registros filhos
             oracle.write(
@@ -296,6 +296,7 @@ class Controller_Equipamento:
 
         print("Equipamento removido com sucesso!")
         print(equipamento.to_string())
+        return True
 
     def listar_equipamentos(self, oracle: OracleQueries) -> bool:
         # Exibe os equipamentos com seus fornecedores
