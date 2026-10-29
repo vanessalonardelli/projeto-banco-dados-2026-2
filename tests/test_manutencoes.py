@@ -2,7 +2,7 @@ import unittest
 from datetime import date, datetime
 from decimal import Decimal
 
-from src.model.manutencoes import Manutencao
+from model.manutencoes import Manutencao
 from tests.apoio import EquipamentoTeste
 
 
