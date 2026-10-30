@@ -237,3 +237,51 @@ Responsável: Lucas Aguiar
 - Documentação do driver: <https://python-oracledb.readthedocs.io/en/latest/user_guide/sql_execution.html>.
 - Autenticação SSH no GitHub: <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints>.
 - Oracle XE utilizado nos testes: <https://github.com/gvenzl/oci-oracle-xe>.
+
+---
+
+## Carlos Henrique Fraga — registros técnicos de IA
+
+Os pedidos, as respostas e sua aplicação estão apresentados em resumo.
+
+### Prompt Carlos 001 — Relatório de custo por equipamento
+
+Data: 28/10/2026
+
+Fonte: ChatGPT (OpenAI)
+
+Pedido (resumo): Apoio na criação da consulta SQL do relatório de custo total de manutenções por equipamento e na adaptação da classe de relatórios (relatorios.py) para ler e executar essa consulta.
+
+Resposta recebida: Consulta com LEFT JOIN entre equipamentos e manutenções, agrupada por equipamento (GROUP BY), com a quantidade de manutenções e o custo total (NVL e SUM), e método na classe Relatorio para exibir o resultado.
+
+O que foi feito com a resposta: Revisei a consulta em relação às tabelas do script SQL, versionei o arquivo sql/relatorio_custo_por_equipamento.sql e adicionei o método get_relatorio_custo_por_equipamento em src/reports/relatorios.py.
+
+Responsável: Carlos Henrique Fraga
+
+### Prompt Carlos 002 — Conferência do projeto em relação ao edital
+
+Data: 29/10/2026
+
+Fonte: Claude Code (Anthropic)
+
+Pedido (resumo): Leitura do edital em PDF e dos arquivos do repositório, com verificação de cada critério de avaliação e levantamento do que faltava para concluir o trabalho.
+
+Resposta recebida: Checklist dos itens do edital (tabelas, diagrama, script, menus, relatórios com GROUP BY e JOIN, inserção, remoção com verificação de FK, atualização, README, PROMPTS.md e commits) e proposta de implementação das partes que, na cópia local, ainda estavam pendentes.
+
+O que foi feito com a resposta: Ao sincronizar com o GitHub, verificou-se que as partes pendentes já haviam sido implementadas e testadas pelo Lucas. A proposta gerada foi descartada para não sobrescrever o trabalho dos colegas; o commit local de correção do relatório de custo por equipamento foi integrado à branch principal, com o conflito resolvido mantendo a versão do grupo.
+
+Responsável: Carlos Henrique Fraga
+
+### Prompt Carlos 003 — Revisão final da versão integrada
+
+Data: 29/10/2026
+
+Fonte: Claude Code (Anthropic)
+
+Pedido (resumo): Nova conferência da versão publicada no GitHub em relação ao edital, para confirmar se o trabalho estava pronto para entrega.
+
+Resposta recebida: Confirmação de que o código e a documentação atendem aos itens do edital, execução dos 52 testes unitários com aprovação (15 testes dependentes do Oracle não executados) e lista de pendências fora do código: teste na VM com Oracle, vídeo, inclusão do professor como colaborador e envio do link no AVA.
+
+O que foi feito com a resposta: As pendências foram repassadas ao grupo para conclusão antes do prazo de entrega.
+
+Responsável: Carlos Henrique Fraga
