@@ -5,7 +5,7 @@ from conexion.oracle_queries import OracleQueries
 
 class Relatorio:
     def __init__(self):
-        pasta_sql = Path(__file__).resolve().parents[2] / "sql"
+        pasta_sql = Path(__file__).resolve().parents[1] / "sql"
         self.query_relatorio_custo_por_equipamento = (
             pasta_sql / "relatorio_custo_por_equipamento.sql"
         ).read_text().strip().removesuffix(";")
