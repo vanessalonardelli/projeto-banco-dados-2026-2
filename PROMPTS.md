@@ -83,3 +83,157 @@ Pedido (resumo): Adaptação da tela inicial e dos menus do exemplo para o Siste
 Resposta recebida: Splash screen com a contagem de registros das três tabelas (select count(1) as total_{tabela} from {tabela}), os integrantes, o professor, a disciplina e o semestre, além dos menus principal, de relatórios e de entidades.
 O que foi feito com a resposta: Revisei os arquivos, as informações, fiz ajustes e alinhei os nomes dos relatórios com o grupo.
 Responsável: Vanessa Lonardelli
+
+---
+
+## Lucas Aguiar — registros técnicos de IA
+
+Os pedidos, as respostas e sua aplicação estão apresentados em resumo.
+
+### Prompt Lucas 001 — Análise inicial e acesso ao repositório
+
+Data: 24/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Análise da estrutura do projeto, dos requisitos da C2 e do acesso ao repositório para iniciar o módulo de manutenções em Python e Oracle.
+
+Resposta recebida: Diagnóstico de falha na autenticação e identificação da necessidade de preparar o acesso ao repositório existente.
+
+O que foi feito com a resposta: A estrutura e as responsabilidades do projeto foram consideradas no planejamento do módulo, sem criação de uma aplicação paralela.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 002 — Contrato técnico do módulo de manutenções
+
+Data: 25/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Conferência do contrato técnico e dos nomes de tabelas, campos, relacionamentos e interfaces necessários à implementação de manutenções.
+
+Resposta recebida: Orientações para compatibilizar o modelo Manutencao, sua controladora e o relatório JOIN com a estrutura do grupo.
+
+O que foi feito com a resposta: O contrato foi utilizado como referência para os atributos, as associações entre objetos e os limites da implementação.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 003 — Configuração do ambiente de desenvolvimento
+
+Data: 25/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Orientação para configurar a autenticação SSH da VM com o GitHub, preservando os arquivos existentes e as credenciais privadas.
+
+Resposta recebida: Procedimento de configuração local e teste de autenticação para acesso ao repositório do grupo.
+
+O que foi feito com a resposta: A configuração de acesso foi preparada na VM. Chaves privadas e credenciais permaneceram fora dos arquivos versionados.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 004 — Clonagem e conferência da branch principal
+
+Data: 25/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Verificação do acesso ao repositório, clonagem na VM e confirmação da branch utilizada pelo grupo.
+
+Resposta recebida: Identificação de main como branch principal do repositório e orientação para desenvolver a contribuição em uma branch própria.
+
+O que foi feito com a resposta: O repositório existente foi clonado e a referência à branch principal foi ajustada para main.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 005 — Implementação de manutenções e relatório JOIN
+
+Data: 25/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Desenvolvimento do modelo de manutenções, controladora CRUD, consultas com JOIN e testes, respeitando o esquema SQL e os padrões do projeto.
+
+Resposta recebida: Implementação com associação a Equipamento, getters, setters, to_string, validações de data e custo, geração de IDs por sequência e operações no Oracle.
+
+O que foi feito com a resposta: Foram adicionados o modelo, a controladora, o relatório JOIN, as telas de manutenção e os testes na branch lucas/manutencoes-c2. Na versão dessa etapa foram registrados 45 testes aprovados, incluindo 12 no Oracle.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 006 — Revisão das validações e do tratamento de erros
+
+Data: 26/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Revisão do módulo implementado, da preservação das contribuições existentes e dos casos de erro antes da publicação dos commits.
+
+Resposta recebida: Identificação de falhas no tratamento de conexão encerrada, rollback e valores extremos de custo, após a execução dos testes unitários disponíveis.
+
+O que foi feito com a resposta: Os problemas foram registrados para correção na integração. A revisão dessa etapa executou 33 testes unitários e não modificou o código.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 007 — Integração das entidades e dos menus
+
+Data: 28/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Integração do módulo de manutenções aos modelos, às controladoras, à conexão Oracle e aos menus existentes, com correção das falhas identificadas.
+
+Resposta recebida: Adaptação de principal.py, dos relatórios e da configuração de conexão; tratamento de erros de Oracle e de valores extremos; preservação dos modelos e menus existentes.
+
+O que foi feito com a resposta: A aplicação passou a utilizar as três entidades e os dois relatórios atuais. As credenciais locais foram retiradas do rastreamento. As alterações foram publicadas na branch de manutenções e posteriormente integradas à main pelo Pull Request #1 em 29/10/2026.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 008 — Conferência dos requisitos e testes no Oracle
+
+Data: 28/10/2026
+
+Fonte: Codex (OpenAI)
+
+Pedido (resumo): Conferência da aplicação com o edital integral, incluindo SQL textual, menus repetitivos, integridade referencial, relatórios e funcionamento das três entidades.
+
+Resposta recebida: Adequação dos fluxos de inserção, atualização e exclusão, correção dos imports e caminhos SQL e validação por testes unitários e de integração.
+
+O que foi feito com a resposta: Foram registrados 52 testes unitários, 12 testes Oracle de manutenções e 3 testes completos aprovados, com 22 execuções reais do programa na VM. Também foram preparados o guia técnico e o roteiro para demonstrar todos os menus.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 009 — Documentação de execução no Linux
+
+Data: 29/10/2026
+
+Fonte: ChatGPT Work (OpenAI)
+
+Pedido (resumo): Revisão do README para apresentar instruções gerais de preparação do ambiente Python, configuração local do Oracle e execução do sistema na VM da disciplina.
+
+Resposta recebida: Organização dos comandos, indicação do script real de criação das tabelas e simplificação das informações sobre testes e utilização.
+
+O que foi feito com a resposta: O README foi atualizado na main, com os caminhos dos arquivos conferidos e a formatação verificada na prévia do GitHub. Foram preservados os links do diagrama, do registro de IA e do roteiro de vídeo.
+
+Responsável: Lucas Aguiar
+
+### Prompt Lucas 010 — Revisão final e padronização da documentação
+
+Data: 29/10/2026
+
+Fonte: ChatGPT Work (OpenAI)
+
+Pedido (resumo): Conferência do código e dos entregáveis em relação ao edital, seguida de padronização dos registros de IA em linguagem técnica e atualização das informações de integração.
+
+Resposta recebida: Levantamento das funcionalidades e entregáveis presentes, dos registros de contribuição e das pendências de entrega; proposta de resumos organizados por pedido, resposta e aplicação.
+
+O que foi feito com a resposta: Na conferência foram executados novamente 52 testes unitários com aprovação; os 15 testes dependentes do Oracle não foram executados nessa sessão. Os registros de Lucas foram organizados em resumos técnicos e as referências documentais ao merge foram atualizadas.
+
+Responsável: Lucas Aguiar
+
+### Fontes técnicas consultadas
+
+- Edital C2 de Banco de Dados, professor Howard Roatti, atualização de 05/10/2026.
+- Script SQL, modelos, controladoras e menus do repositório do grupo.
+- Documentação do driver: <https://python-oracledb.readthedocs.io/en/latest/user_guide/sql_execution.html>.
+- Autenticação SSH no GitHub: <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints>.
+- Oracle XE utilizado nos testes: <https://github.com/gvenzl/oci-oracle-xe>.
