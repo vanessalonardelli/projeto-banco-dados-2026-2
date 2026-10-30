@@ -62,7 +62,8 @@ As chaves são geradas por `seq_fornecedores`, `seq_equipamentos` e `seq_manuten
 | src/utils/splash_screen.py | Identificação do sistema, integrantes e contagens |
 | src/reports/relatorios.py | Carregamento e apresentação dos relatórios |
 | src/principal.py | Fluxo principal e integração das três entidades |
-| sql/ | Script de criação e consultas dos dois relatórios |
+| sql/ | Script de criação das tabelas |
+| src/sql/ | Consultas dos dois relatórios |
 | tests/ | Testes unitários e testes de integração com Oracle |
 
 Os modelos possuem getters, setters e `to_string()`. Equipamento mantém uma associação a Fornecedor; Manutencao mantém uma associação a Equipamento. As consultas da aplicação utilizam SQL textual explícito, sem ORM.
@@ -82,9 +83,9 @@ Os modelos possuem getters, setters e `to_string()`. Equipamento mantém uma ass
 
 | Integrante | Contribuições principais |
 |---|---|
-| Vanessa Lonardelli | Diagrama, script SQL, fornecedores, menus e splash |
-| Carlos Henrique | Equipamentos e relatório GROUP BY |
-| Lucas Aguiar | Manutenções, relatório JOIN, integração, testes e documentação de apoio |
+| Vanessa Lonardelli | Modelagem, diagrama relacional e script SQL; classe e controladora de fornecedores; menus e splash screen; correção da conexão com o Oracle (oracledb e XEPDB1); testes gerais do sistema; revisão do README e da estrutura; PROMPTS.md |
+| Carlos Henrique | Classe e controladora de equipamentos; relatório com GROUP BY; README |
+| Lucas Aguiar | Classe e controladora de manutenções; relatório com JOIN; integração no principal.py; testes automatizados; documentação de apoio; vídeo demonstrativo |
 
 As contribuições efetivas podem ser consultadas no histórico do repositório. O registro de uso de IA está em [PROMPTS.md](PROMPTS.md).
 

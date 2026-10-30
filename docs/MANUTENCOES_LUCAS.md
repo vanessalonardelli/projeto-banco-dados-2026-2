@@ -74,7 +74,7 @@ Os testes de integração com Oracle ficam desativados por padrão e exigem um s
 ## Documentação e demonstração
 
 - [Registro de uso de IA](../PROMPTS.md)
-- [Especificação técnica](../CONTRATO_TECNICO_C2_FAESA.md)
+- [Especificação técnica](ESPECIFICACAO_TECNICA.md)
 - [Roteiro de vídeo](ROTEIRO_VIDEO.md)
 
 O vídeo deve demonstrar o objetivo da aplicação e todos os menus em funcionamento. Seu link será incluído no README após a publicação no YouTube.
