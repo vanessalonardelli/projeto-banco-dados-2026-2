@@ -84,6 +84,41 @@ Resposta recebida: Splash screen com a contagem de registros das três tabelas (
 O que foi feito com a resposta: Revisei os arquivos, as informações, fiz ajustes e alinhei os nomes dos relatórios com o grupo.
 Responsável: Vanessa Lonardelli
 
+Prompt 013 — Bibliotecas Python e conexão com o Oracle
+Fonte: Claude (Anthropic)
+Pedido (resumo): Diagnóstico das falhas ao instalar as dependências do projeto de exemplo (cx_Oracle==8.3.0 e pandas==1.4.4) e ao conectar a aplicação ao Oracle.
+Resposta recebida: Orientação para usar ambiente virtual (venv), conforme o AMBIENTE.txt da VM; explicação de que as versões do exemplo não são compatíveis com o Python 3.12; proposta de troca do cx_Oracle pelo oracledb, biblioteca sucessora mantida pela Oracle; e diagnóstico do erro ORA-01017, causado pela conexão no SID XE em vez do serviço XEPDB1.
+O que foi feito com a resposta: Criei o ambiente virtual, atualizei o requirements.txt, ajustei o oracle_queries.py para conectar no XEPDB1 e incluí .venv/ e __pycache__/ no .gitignore. Validei a conexão com uma consulta de contagem.
+Responsável: Vanessa Lonardelli
+
+Prompt 014 — Testes da controladora de fornecedores no Oracle
+Fonte: Claude (Anthropic)
+Pedido (resumo): Roteiro para testar a controladora de fornecedores no Oracle sem alterar os dados originais.
+Resposta recebida: Sequência de testes com um fornecedor de teste: inserção, CNPJ repetido, atualização parcial, cancelamento da exclusão, bloqueio por FK e exclusão sem dependentes.
+O que foi feito com a resposta: Executei os testes, que foram todos aprovados, e removi o fornecedor de teste ao final, mantendo os dados originais.
+Responsável: Vanessa Lonardelli
+
+Prompt 015 — Configuração da conexão por arquivo .env
+Fonte: Claude (Anthropic)
+Pedido (resumo): Análise das alterações enviadas pelo grupo ao repositório e configuração da nova forma de conexão, que passou a ler as credenciais de um arquivo .env.
+Resposta recebida: Revisão dos arquivos alterados, explicação do funcionamento do .env e do .env.example, discussão sobre manter credenciais fora do repositório e diagnóstico das falhas de login comparando as credenciais sem exibi-las na tela.
+O que foi feito com a resposta: Criei o .env local, desfiz uma alteração feita por engano no .env.example antes do commit, evitando expor a senha, corrigi a senha do .env e validei a conexão.
+Responsável: Vanessa Lonardelli
+
+Prompt 016 — Teste geral do sistema
+Fonte: Claude (Anthropic)
+Pedido (resumo): Roteiro de teste da aplicação completa, cobrindo os itens de pontuação do edital.
+Resposta recebida: Checklist por menu (relatórios, inserir, atualizar e remover), com registros de teste encadeados (fornecedor, equipamento e manutenção) para validar a exclusão em cascata sem afetar os dados originais.
+O que foi feito com a resposta: Executei o roteiro completo, com todos os testes aprovados, registrei os resultados no README e removi os registros de teste ao final.
+Responsável: Vanessa Lonardelli
+
+Prompt 017 — Revisão da estrutura e do README
+Fonte: Claude (Anthropic)
+Pedido (resumo): Revisão da estrutura do repositório e do README em relação ao edital e ao modelo do grupo.
+Resposta recebida: Recomendação de mover as consultas dos relatórios para src/sql/, conforme o esquema do projeto de exemplo, e de completar o README com integrantes, tecnologias, inicialização do Oracle, usuário da conexão e tabela de testes, além da análise de que alterar o retorno ao menu após o bloqueio por FK poderia afetar o comportamento exigido no item 6.c.5 do edital.
+O que foi feito com a resposta: Movi os SQLs para src/sql/, ajustei o caminho em relatorios.py, testei os relatórios e atualizei o README, mantendo o fluxo de remoção sem alteração.
+Responsável: Vanessa Lonardelli
+
 ---
 
 ## Lucas Aguiar — registros técnicos de IA
