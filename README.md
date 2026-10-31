@@ -136,4 +136,4 @@ Os testes de integração com Oracle utilizam configuração separada e não sã
 
 ## Vídeo demonstrativo
 
-Link do YouTube: a adicionar após a publicação.
+[Link do YouTube.](https://www.youtube.com/watch?v=i2YcSFEKxT0)
